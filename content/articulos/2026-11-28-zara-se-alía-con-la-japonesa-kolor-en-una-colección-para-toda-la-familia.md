@@ -34,8 +34,6 @@ La parte de **niño** es la que más llama la atención. Según el anuncio de la
 
 Para hacerse una idea de lo que supone la colaboración, la revista St Magazine calcula que un vestido de World Uniform, de unos 170 euros al cambio, cuesta menos de la sexta parte que uno de la colección principal de kolor, que ronda los 1.130 euros.
 
-![]()
-
 Zara lleva años haciendo este tipo de alianzas. Empezó en 2021 con la firma gallega **Kassl Editions**, con ropa y decoración para Zara y Zara Home. En 2024 juntó dos perfiles muy distintos, el italiano **Stefano Pilati**, que fue director creativo de Yves Saint Laurent, y **Kate Moss**, con una colección para salir de fiesta. En 2025 llegó el francés **Ludovic de Saint Sernin**, y 2026 ha sido su año más movido, con **Willy Chavarria** y su «Vatísimo» en primavera, la británica **Caramel London** en junio y, en octubre, la primera colección de **John Galliano** para la marca.
 
 Con Japón la relación viene de lejos. Antes de kolor, Zara ya había trabajado con **Maison Special** en 2023, con **and wander** en enero de 2025 y con **Soshiotsuki** en diciembre de ese mismo año. Son cuatro firmas japonesas en apenas tres años, y no es casualidad. Japón no para de dar colaboraciones con ideas propias, como las [gafas de Yohji Yamamoto que vienen en un bote de spray](https://kapeis.es/articulos/yohji-yamamoto-moseyec-gafas-bote-spray/) o la cápsula con la que [Buffer reinterpreta los míticos auriculares de estudio de Sony](https://kapeis.es/articulos/buffer-sony-auriculares-skate/).
