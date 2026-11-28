@@ -9,7 +9,7 @@ zona: Internacional
 tipo: Artículo propio
 portada: true
 destacada: false
-imagen: /uploads/261118_zara_kolor_shot_12_031_rgb_hd.webp
+imagen: /uploads/banner.png
 tono: negro
 titulo_seo: Zara x kolor, fecha y precios de la colección World Uniform
 descripcion_seo: Zara y kolor lanzan el 3 de diciembre World Uniform, con ropa
