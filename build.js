@@ -39,6 +39,10 @@ function fechaMadrid(v) {
 }
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const enMadrid = (d) => new Date(d.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+// Desde el 1/12/2026 las fotos dentro del texto van pequeñas y con el texto alrededor.
+const FOTOS_PEQUENAS_DESDE = new Date('2026-11-30T23:00:00Z');
+// Pone cada foto antes del párrafo que la precede, para que quede a su lado y no junto al siguiente.
+const fotoJuntoAlParrafo = (html) => html.replace(/(<p>(?:(?!<p>)[\s\S])*?<\/p>)\s*(<figure class="body-figure">[\s\S]*?<\/figure>)/g, '$2\n$1');
 const fechaLarga = (d) => { const m = enMadrid(d); return `${m.getDate()} de ${MESES[m.getMonth()]} de ${m.getFullYear()}`; };
 const fechaCorta = (d) => { const m = enMadrid(d); return `${m.getDate()} de ${MESES[m.getMonth()]}`; };
 
@@ -576,8 +580,8 @@ function articuloPage(a) {
 </div>
 </div>
 ${img ? `<div class="art-col">${img}</div>` : ''}
-<div class="art-col art-body">
-${a.html}
+<div class="art-col art-body${a.fecha >= FOTOS_PEQUENAS_DESDE ? ' fotos-texto' : ''}">
+${a.fecha >= FOTOS_PEQUENAS_DESDE ? fotoJuntoAlParrafo(a.html) : a.html}
 ${a.frase_destacada ? `<aside class="callout"><p>${esc(a.frase_destacada)}</p></aside>` : ''}
 ${fuenteHtml(a)}
 <p class="tags"><a class="pill" href="/${a.seccionSlug}/">${esc(a.seccion)}</a><a class="pill" href="/${a.zonaSlug}/">${esc(a.zona)}</a></p>
