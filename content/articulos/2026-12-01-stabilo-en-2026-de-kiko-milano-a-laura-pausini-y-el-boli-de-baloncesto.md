@@ -29,7 +29,7 @@ El contexto ayuda a entender tanto movimiento. A finales de 2025, la propia empr
 
 El año empezó con novedades de catálogo. En **enero** llegaron nuevos colores para el bolígrafo pointball, un rojo intenso para el BOSS ORIGINAL bautizado como REALRED y ediciones con animales y diseños más tiernos pensadas para el público infantil. Fue solo la antesala de lo que vendría después.
 
-![stabilo realred]()
+![]()
 
 En **abril**, STABILO anunció su primera colaboración global con **Netflix**, dedicada a KPop Demon Hunters, la película que en España conocemos como Las guerreras K-pop. La colección, prevista para el 1 de octubre, incluye ediciones especiales del Pen 68 y del point 88 con colgantes de Rumi, Mira, Zoey, Jinu, Derpy o Sussie, además de subrayadores swing cool y un estuche metálico dorado. Por ahora no hemos encontrado una fecha concreta de venta en España.
 
@@ -44,8 +44,6 @@ El **5 de noviembre** llegó el lanzamiento más comentado. [STABILO y KIKO Mila
 ![kiko milano stabilo ](/uploads/kiko-milano-partners-with-stabilo-on.jpg)
 
 Apenas dos semanas después, STABILO presentó en Milán **STABILO Icons**, un proyecto cultural a largo plazo que quiere conectar la marca con el pop, la música, la moda, el arte y la educación. La primera protagonista es **Laura Pausini**, que firma una colección limitada de subrayadores con su autógrafo y un packaging inspirado en la escenografía de su gira Io Canto. Por ahora se vende en Italia y la marca no ha confirmado si llegará a España.
-
-![laura pausini stabilo el renacer de una estrella](/uploads/images-3-.jpeg)
 
 El año se cierra con la vuelta del **s move**, el rotulador naranja con textura de balón que media generación llevaba en el estuche. Regresa con su diseño original y con tres versiones nuevas de tenis, golf y motor. De momento se puede comprar en la tienda online de STABILO en Francia, y no hay fecha ni precio para España.
 
