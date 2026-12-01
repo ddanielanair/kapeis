@@ -29,7 +29,7 @@ El contexto ayuda a entender tanto movimiento. A finales de 2025, la propia empr
 
 El año empezó con novedades de catálogo. En **enero** llegaron nuevos colores para el bolígrafo pointball, un rojo intenso para el BOSS ORIGINAL bautizado como REALRED y ediciones con animales y diseños más tiernos pensadas para el público infantil. Fue solo la antesala de lo que vendría después.
 
-![stabilo realred](/uploads/images-1-.jpeg)
+![stabilo realred]()
 
 En **abril**, STABILO anunció su primera colaboración global con **Netflix**, dedicada a KPop Demon Hunters, la película que en España conocemos como Las guerreras K-pop. La colección, prevista para el 1 de octubre, incluye ediciones especiales del Pen 68 y del point 88 con colgantes de Rumi, Mira, Zoey, Jinu, Derpy o Sussie, además de subrayadores swing cool y un estuche metálico dorado. Por ahora no hemos encontrado una fecha concreta de venta en España.
 
