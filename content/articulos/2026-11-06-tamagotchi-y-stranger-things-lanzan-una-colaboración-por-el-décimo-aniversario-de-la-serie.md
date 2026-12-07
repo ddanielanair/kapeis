@@ -10,7 +10,7 @@ zona: Internacional
 tipo: Artículo propio
 portada: true
 destacada: false
-imagen: /uploads/179395260239_1200.jpeg
+imagen: /uploads/banner-2-.png
 alt_imagen: Tamagotchi de Stranger Things rojo y negro con cadena, junto a los
   logotipos de Tamagotchi y de Stranger Things de Netflix
 pie_imagen: Imagen de Bandai y Netflix
