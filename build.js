@@ -11,10 +11,22 @@ const SITE_URL = 'https://kapeis.es';
 // ---------- utilidades ----------
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true });
+// Las imágenes de /uploads llevan ?v=<huella> en la URL. Si se sube otra foto con el mismo nombre
+// (p. ej. «banner-1-.png»), cambia la huella y nadie ve la foto vieja guardada en caché.
+const huellas = new Map();
+const huella = (ruta) => {
+  if (!huellas.has(ruta)) {
+    let h = '';
+    try { h = require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, 'static', decodeURI(ruta)))).digest('hex').slice(0, 8); } catch (e) {}
+    huellas.set(ruta, h);
+  }
+  return huellas.get(ruta);
+};
+const versionarFotos = (html) => html.replace(/\/uploads\/[^"'\s)<>?#&]+(?![?\w])/g, (u) => { const h = huella(u); return h ? `${u}?v=${h}` : u; });
 const write = (rel, content) => {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, content);
+  fs.writeFileSync(file, /\.(html|json)$/.test(rel) ? versionarFotos(content) : content);
 };
 const copyDir = (from, to) => {
   if (!fs.existsSync(from)) return;

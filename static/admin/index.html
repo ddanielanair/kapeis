@@ -8,6 +8,46 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<script>
+// Antes de subir una foto al panel: se reduce a 1600 px de ancho como máximo, se pasa a JPG
+// (menos de ~300 KB) y se le pone un nombre único. Así se sube mucho más rápido y nunca
+// pisa a una foto anterior con el mismo nombre. GIF y SVG se suben tal cual.
+(function () {
+  const ANCHO_MAX = 1600, CALIDAD = 0.82;
+  const nombreUnico = (n) => {
+    const base = n.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'foto';
+    return `${base}-${Date.now().toString(36)}.jpg`;
+  };
+  const comprimir = (file) => new Promise((ok) => {
+    if (!/^image\/(jpeg|png|webp|avif|heic|heif)$/i.test(file.type)) return ok(file);
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, ANCHO_MAX / img.naturalWidth);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); // fondo blanco para PNG transparentes
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => ok(b ? new File([b], nombreUnico(file.name), { type: 'image/jpeg', lastModified: Date.now() }) : file), 'image/jpeg', CALIDAD);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ok(file); };
+    img.src = url;
+  });
+  window.addEventListener('change', async (ev) => {
+    const input = ev.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.files || !input.files.length) return;
+    if (input.dataset.kapeisListo === '1') { delete input.dataset.kapeisListo; return; }
+    ev.stopImmediatePropagation();
+    const dt = new DataTransfer();
+    for (const f of await Promise.all([...input.files].map(comprimir))) dt.items.add(f);
+    input.files = dt.files;
+    input.dataset.kapeisListo = '1';
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, true);
+})();
+</script>
 <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
 <script>
 // Botón «Foto» dentro del texto: imagen + descripción (para Google) + pie de foto.
