@@ -3,14 +3,14 @@ titulo: Crocs, de zueco odiado a reina de las colaboraciones con Balenciaga, KFC
 entradilla: Repasamos cómo un zapato pensado para navegar acabó en las pasarelas
   de París y en cajas de pollo frito, y por qué en 2026 Crocs lanza una
   colaboración casi cada mes.
-fecha: 2026-12-07 12:37
+fecha: 2026-12-07 21:53
 seccion: Marketing
 zona: España
 tipo: Artículo propio
 portada: true
 destacada: true
-imagen: ""
-alt_imagen: ""
+imagen: /uploads/banner-3-.png
+alt_imagen: crocs de balenciaga
 tono: negro
 titulo_seo: Colaboraciones de Crocs, de Balenciaga a LEGO y KFC
 descripcion_seo: Repasamos las colaboraciones de Crocs, de Balenciaga y KFC a
