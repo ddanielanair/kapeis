@@ -9,7 +9,7 @@ zona: España
 tipo: Artículo propio
 portada: true
 destacada: true
-imagen: /uploads/banner-1-.png
+imagen: ""
 alt_imagen: ""
 tono: negro
 titulo_seo: Colaboraciones de Crocs, de Balenciaga a LEGO y KFC
