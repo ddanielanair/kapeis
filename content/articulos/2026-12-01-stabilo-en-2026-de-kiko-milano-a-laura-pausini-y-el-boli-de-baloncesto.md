@@ -9,7 +9,7 @@ zona: España
 tipo: Artículo propio
 portada: false
 destacada: false
-imagen: /uploads/banner-1-.png
+imagen: /uploads/banner-4-.png
 alt_imagen: "stabilo basket move s "
 tono: negro
 titulo_seo: STABILO 2026, todas sus colaboraciones y lanzamientos
