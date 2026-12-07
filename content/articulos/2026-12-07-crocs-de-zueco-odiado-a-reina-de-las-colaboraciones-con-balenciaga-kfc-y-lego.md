@@ -29,6 +29,8 @@ El primer gran giro llegó desde la moda. El diseñador Christopher Kane abrió 
 
 ![balenciaga crocs pasarela plataforma](/uploads/balenciaga-crocs-237443-1506934440175-square.jpg "crocs_balenciaga")
 
+
+
 En 2021 las dos marcas repitieron con la Madame Mule, una Crocs con tacón. Desde entonces el zueco «feo» empezó a verse como un objeto de deseo.
 
 ![crocs por madame mule](/uploads/diseño-sin-título-4-.png "Crocs de tacón x Madame Mule")
