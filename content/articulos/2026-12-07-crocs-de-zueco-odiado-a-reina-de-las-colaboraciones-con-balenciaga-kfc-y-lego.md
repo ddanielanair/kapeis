@@ -31,7 +31,7 @@ El primer gran giro llegó desde la moda. El diseñador Christopher Kane abrió 
 
 En 2021 las dos marcas repitieron con la Madame Mule, una Crocs con tacón. Desde entonces el zueco «feo» empezó a verse como un objeto de deseo.
 
-![crocs por madame mule](/uploads/diseño-sin-título-4-.png "crocs de tacó")
+![crocs por madame mule](/uploads/diseño-sin-título-4-.png "Crocs de tacón x Madame Mule")
 
 Después llegaron los artistas y los diseñadores. Estas son algunas de las colaboraciones que marcaron el camino.
 
@@ -43,13 +43,13 @@ Después llegaron los artistas y los diseñadores. Estas son algunas de las cola
 
 La otra gran línea es la comida. En **2020** Crocs se alió con **KFC** con unos zuecos estampados con pollo frito que se agotaron en menos de media hora.
 
-![crocs x KFC](/uploads/diseño-sin-título-5-.png "crocs con pollo frito")
+![crocs x KFC](/uploads/diseño-sin-título-5-.png "Crocs de pollo frito KFC")
 
  Después vinieron Pringles, Krispy Kreme, Dunkin', McDonald's y Coca-Cola, cuya colección también se vendió en crocs.es. Y la marca tampoco le hace ascos al cine, como ya contamos cuando [Crocs se pasó al lado oscuro con unos zuecos de Doctor Doom](https://kapeis.es/articulos/crocs-marvel-doctor-doom/).
 
 2026 ha sido el año en que Crocs ha pisado el acelerador. En enero anunció con **LEGO** una alianza de varios años. El modelo estrella, el **Brick Clog**, es un zueco con forma de pieza de LEGO que cuesta **149,99 €** en la tienda de LEGO de países como Alemania, Bélgica o Países Bajos, e incluye una minifigura con cuatro pares de zuecos en miniatura. La propia Crocs avisa de que no está pensado para llevarlo todo el día. En redes dividió opiniones, que es justo lo que la marca busca.
 
-![Brick Clog lego crocs](/uploads/highxtar-crocs_-_partnerships_r1_s1_2026_4lw_brick-clog_knee-down_1315.jpg "Brick Clog Lego crocs")
+![Brick Clog lego crocs](/uploads/highxtar-crocs_-_partnerships_r1_s1_2026_4lw_brick-clog_knee-down_1315.jpg "Crocs Brick Clog de Lego")
 
 A partir de ahí el calendario no ha parado.
 
