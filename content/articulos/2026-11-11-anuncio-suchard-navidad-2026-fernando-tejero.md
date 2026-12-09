@@ -9,7 +9,7 @@ zona: España
 tipo: Artículo propio
 portada: false
 destacada: false
-imagen: /uploads/images-3-.jpeg
+imagen: /uploads/anuncio-suchard-navidad-2026-fernando-tejero.jpg
 marca: Suchard
 tono: fosforito
 titulo_seo: Anuncio de Suchard Navidad 2026 con Fernando Tejero

@@ -158,12 +158,153 @@ const articulos = fs.readdirSync(artDir).filter((f) => f.endsWith('.md')).map((f
     fecha: isNaN(fecha) ? new Date() : fecha,
     body,
     html: markdown(body),
+    archivo: path.join(artDir, f),
     url: `/articulos/${slug}/`,
     lectura: Number(data.lectura) || Math.max(1, Math.round(palabras / 200)),
     seccionSlug: SECCIONES[data.seccion] || 'marketing',
     zonaSlug: ZONAS[data.zona] || 'espana',
   };
 }).filter((a) => a.borrador !== true).sort((a, b) => b.fecha - a.fecha);
+
+// ---------- fecha de última modificación real (lastmod y dateModified) ----------
+// Se calcula con el historial de Git: solo cuenta una edición si cambia el titular, la entradilla,
+// la foto principal o el texto en al menos 20 palabras, y si se hace más de 1 hora después de publicar.
+// Recompilar no cambia nada. Si el campo «actualizado» del panel está relleno, manda ese.
+// Las fechas calculadas se guardan en content/modificaciones.json para cuando no haya historial disponible.
+const MOD_FILE = path.join(ROOT, 'content/modificaciones.json');
+const MIN_PALABRAS = 20, MARGEN_MS = 3600 * 1000;
+function historialGit() {
+  const { execFileSync } = require('child_process');
+  const git = (...args) => execFileSync('git', ['-C', ROOT, '-c', 'core.quotepath=off', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  try {
+    if (git('rev-parse', '--is-shallow-repository').trim() === 'true') {
+      try { git('fetch', '--quiet', '--unshallow'); } catch (e) { return null; }
+    }
+    return git;
+  } catch (e) { return null; }
+}
+function calcularModificaciones(lista) {
+  let cache = {};
+  try { cache = JSON.parse(fs.readFileSync(MOD_FILE, 'utf8')); } catch (e) {}
+  const git = historialGit();
+  if (!git) { console.log('Fechas de modificación: sin historial de Git, se usan las guardadas.'); return cache; }
+  const palabras = (t) => String(t || '').replace(/[#*_>!\[\]()]/g, ' ').toLowerCase().split(/\s+/).filter(Boolean);
+  const cambio = (a, b) => {
+    // nº de palabras distintas entre dos textos (inserciones + borrados), con un LCS sencillo por líneas de palabras
+    const x = palabras(a), y = palabras(b);
+    if (x.join(' ') === y.join(' ')) return 0;
+    const m = x.length, n = y.length, prev = new Array(n + 1).fill(0);
+    for (let i = 1; i <= m; i++) { let d = 0; for (let j = 1; j <= n; j++) { const t = prev[j]; prev[j] = x[i - 1] === y[j - 1] ? d + 1 : Math.max(prev[j], prev[j - 1]); d = t; } }
+    return m + n - 2 * prev[n];
+  };
+  const out = {};
+  for (const a of lista) {
+    const rel = path.relative(ROOT, a.archivo);
+    let commits;
+    try { commits = git('log', '--format=%H %aI', '--', rel).trim().split('\n').filter(Boolean).map((l) => l.split(' ')).reverse(); } catch (e) { commits = []; }
+    let anterior = null, ultima = null;
+    for (const [h, fechaCommit] of commits) {
+      let raw; try { raw = git('show', `${h}:${rel}`); } catch (e) { continue; }
+      const { data, body } = parseFrontmatter(raw);
+      const v = { titulo: String(data.titulo || ''), entradilla: String(data.entradilla || ''), imagen: String(data.imagen || ''), body: String(body || '') };
+      if (anterior) {
+        const significativo = v.titulo !== anterior.titulo || v.entradilla !== anterior.entradilla || v.imagen !== anterior.imagen || cambio(anterior.body, v.body) >= MIN_PALABRAS;
+        const t = new Date(fechaCommit);
+        if (significativo && t.getTime() > a.fecha.getTime() + MARGEN_MS) ultima = t;
+      }
+      anterior = v;
+    }
+    if (ultima) out[a.slug] = ultima.toISOString();
+    else if (!commits.length && cache[a.slug]) out[a.slug] = cache[a.slug];
+  }
+  try { const txt = JSON.stringify(out, Object.keys(out).sort(), 1) + '\n'; if (txt !== JSON.stringify(cache, Object.keys(cache).sort(), 1) + '\n') fs.writeFileSync(MOD_FILE, txt); } catch (e) {}
+  return out;
+}
+const MODIFICACIONES = calcularModificaciones(articulos);
+for (const a of articulos) {
+  const manual = a.actualizado ? fechaMadrid(a.actualizado) : null;
+  const auto = MODIFICACIONES[a.slug] ? new Date(MODIFICACIONES[a.slug]) : null;
+  const cands = [manual, auto].filter((d) => d && !isNaN(d) && d > a.fecha);
+  a.modificado = cands.length ? new Date(Math.max(...cands)) : a.fecha;
+}
+
+// ---------- fotos: ninguna rota y avisos de calidad ----------
+// Si un artículo usa una foto de /uploads que no existe, la compilación se detiene y Cloudflare
+// mantiene publicada la versión anterior. Además avisa de fotos principales que faltan o son estrechas.
+function revisarFotos(lista) {
+  const existe = (u) => { try { return fs.statSync(path.join(ROOT, 'static', decodeURIComponent(u))).isFile(); } catch (e) { return false; } };
+  const rotas = [], avisos = [];
+  for (const a of lista) {
+    const refs = [a.imagen, ...[...String(a.body || '').matchAll(/!\[[^\]]*\]\((\S+?)(?:\s+"[^"]*")?\)/g)].map((m) => m[1])].filter(Boolean);
+    for (const u of refs) if (String(u).startsWith('/uploads/') && !existe(u)) rotas.push(`  ${path.basename(a.archivo)} → ${u}`);
+    if (!a.imagen) avisos.push(`  ${path.basename(a.archivo)} → no tiene foto principal`);
+    else { const sz = imgSize(a.imagen); if (sz && sz.w < 1200) avisos.push(`  ${path.basename(a.archivo)} → foto principal de ${sz.w} px de ancho (mínimo recomendado 1.200)`); }
+  }
+  if (avisos.length) console.warn(`AVISO: ${avisos.length} foto(s) principal(es) mejorables:\n${avisos.join('\n')}`);
+  if (rotas.length) { console.error(`ERROR: hay artículos que usan fotos que no existen. No se publica esta versión.\n${rotas.join('\n')}`); process.exit(1); }
+}
+
+// ---------- «Sigue leyendo»: artículos de verdad relacionados ----------
+// Se puntúa cada pareja por lo que comparten (marca, palabras clave, nombres propios del titular,
+// sección y zona); las palabras que salen en muchos artículos cuentan menos. Después se reparte para
+// que no salgan siempre los mismos y para que todos los artículos reciban al menos un enlace.
+const N_REL = 3;
+const VACIAS = new Set('para como cómo donde dónde cuando cuándo sobre entre desde hasta tras pero porque este esta estos estas ese esa eso aquel todo toda todos todas otro otra otros otras mismo misma muy más menos años año nuevo nueva nuevos nuevas ahora sale salen llega llegan lanza lanzan precio precios fecha fechas cuánto cuesta comprar españa 2025 2026 2027 marca marcas campaña campañas anuncio anuncios colección colaboración colaboraciones edición limitada todo the and with for que con del las los una uno unos unas por sus son ser han hay qué'.split(' '));
+const fichas = (txt) => String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !VACIAS.has(w) && !/^\d+$/.test(w));
+const propias = (txt) => (String(txt || '').match(/\b[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&'.-]*(?:\s+(?:x\s+)?[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&'.-]*)*/g) || [])
+  .flatMap(fichas);
+function rasgos(a) {
+  const fuertes = new Set([...fichas(a.marca), ...String(a.palabras_clave || '').split(',').flatMap((k) => fichas(k).slice(0, 2)), ...propias(a.titulo)]);
+  const suaves = new Set([...fichas(a.palabras_clave), ...fichas(a.titulo), ...fichas(a.entradilla)]);
+  const enlaza = new Set([...String(a.body || '').matchAll(/\]\((?:https:\/\/kapeis\.es)?\/articulos\/([^/)]+)\/?\)/g)].map((m) => m[1]));
+  return { fuertes, suaves, enlaza };
+}
+function calcularRelacionados(lista) {
+  const R = new Map(lista.map((a) => [a, rasgos(a)]));
+  const df = new Map();
+  for (const r of R.values()) for (const w of new Set([...r.fuertes, ...r.suaves])) df.set(w, (df.get(w) || 0) + 1);
+  const idf = (w) => Math.log((lista.length + 1) / ((df.get(w) || 0) + 1));
+  const puntos = (a, b) => {
+    const ra = R.get(a), rb = R.get(b);
+    let p = 0;
+    for (const w of ra.fuertes) if (rb.fuertes.has(w)) p += 2 * idf(w); else if (rb.suaves.has(w)) p += idf(w);
+    for (const w of ra.suaves) if (!ra.fuertes.has(w) && rb.suaves.has(w)) p += 0.5 * idf(w);
+    if (ra.enlaza.has(b.slug) || rb.enlaza.has(a.slug)) p += 4;
+    if (a.seccion === b.seccion) p += 1;
+    if (a.zona === b.zona) p += 0.5;
+    return p;
+  };
+  const S = new Map(lista.map((a) => [a, new Map(lista.filter((b) => b !== a).map((b) => [b, puntos(a, b)]))]));
+  const entrantes = new Map(lista.map((a) => [a, 0]));
+  const elegidos = new Map();
+  // Primero los artículos más antiguos, para que los nuevos no acaparen todas las recomendaciones.
+  for (const a of [...lista].reverse()) {
+    const cand = [...S.get(a)].map(([b, p]) => [b, p - 0.6 * entrantes.get(b), p])
+      .sort((x, y) => y[1] - x[1] || y[2] - x[2] || y[0].fecha - x[0].fecha);
+    const sel = cand.slice(0, N_REL).map((c) => c[0]);
+    sel.forEach((b) => entrantes.set(b, entrantes.get(b) + 1));
+    elegidos.set(a, sel);
+  }
+  // Ningún artículo sin enlaces desde «Sigue leyendo»: entra en la lista del artículo que más se le parece,
+  // en el hueco de la recomendación más débil que tenga ya otros enlaces.
+  for (const b of lista) {
+    if (entrantes.get(b) > 0) continue;
+    const donantes = [...S.get(b)].sort((x, y) => y[1] - x[1]).map((x) => x[0]);
+    for (const a of donantes) {
+      const sel = elegidos.get(a);
+      const i = sel.map((c, k) => [k, S.get(a).get(c), entrantes.get(c)]).filter((x) => x[2] > 1).sort((x, y) => x[1] - y[1])[0];
+      if (!i) continue;
+      entrantes.set(sel[i[0]], entrantes.get(sel[i[0]]) - 1);
+      sel[i[0]] = b; entrantes.set(b, 1);
+      break;
+    }
+  }
+  // Orden final de cada lista: el más parecido primero.
+  for (const [a, sel] of elegidos) sel.sort((x, y) => S.get(a).get(y) - S.get(a).get(x));
+  return elegidos;
+}
+const RELACIONADOS = calcularRelacionados(articulos);
 
 // ---------- piezas comunes ----------
 const TT_ICON = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.7 3.9 3.9v3.2c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.5-2.5 6.1-6 6.1a5.8 5.8 0 0 1-5.9-5.9c0-3.6 3.1-6.3 6.8-5.8v3.3c-1.7-.4-3.4.7-3.4 2.5 0 1.5 1.1 2.6 2.6 2.6 1.6 0 2.6-1.1 2.6-3V3h3.3z"/></svg>`;
@@ -259,6 +400,7 @@ function footer() {
 <div class="wrap footer-row">
 ${LOGO('sm')}
 <nav aria-label="Legal"><ul>
+<li><a href="/articulos/">Todas las noticias</a></li>
 <li><a href="/sobre/">Sobre Kapeís</a></li>
 <li><a href="/sobre/#contacto">Contacto</a></li>
 <li><a href="/legal/#aviso">Aviso legal</a></li>
@@ -279,7 +421,7 @@ const LOGO_PNG = SITE_URL + '/logo-kapeis.png';
 const absUrl = (u) => (String(u).startsWith('http') ? u : SITE_URL + u);
 const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 const TEL = ajustes.telefono || ''; const TEL_HREF = TEL ? 'tel:+34' + TEL.replace(/\D/g, '') : '';
-// Autora de Kapeís: su página no se enlaza desde la web (decisión de Nair); solo la ven Google (sitemap y datos estructurados).
+// Autora de Kapeís: la firma «Por D.N.» de cada artículo enlaza a su página.
 const AUTORA = { nombre: 'Nair da Silva', firma: 'D.N.', url: '/autora/nair-da-silva/', linkedin: 'https://www.linkedin.com/in/nairdasilva/' };
 const AUTORA_LD = { '@type': 'Person', '@id': SITE_URL + AUTORA.url + '#persona', name: AUTORA.nombre, alternateName: AUTORA.firma, url: SITE_URL + AUTORA.url, jobTitle: 'Fundadora y editora de Kapeís', sameAs: [AUTORA.linkedin] };
 const ORG = { '@type': 'NewsMediaOrganization', '@id': SITE_URL + '/#organizacion', name: 'Kapeís', url: SITE_URL + '/', logo: { '@type': 'ImageObject', url: LOGO_PNG, width: 512, height: 512 }, founder: { '@id': AUTORA_LD['@id'] }, email: ajustes.email_info, ...(TEL ? { telephone: '+34 ' + TEL } : {}), ...([ajustes.instagram, ajustes.tiktok].filter(Boolean).length ? { sameAs: [ajustes.instagram, ajustes.tiktok].filter(Boolean) } : {}) };
@@ -563,7 +705,7 @@ ${newsletter()}`;
 
 // ---------- artículo ----------
 function articuloPage(a) {
-  const relacionados = articulos.filter((x) => x !== a).sort((x, y) => (y.seccion === a.seccion) - (x.seccion === a.seccion) || y.fecha - x.fecha).slice(0, 3);
+  const relacionados = RELACIONADOS.get(a) || [];
   const share = (u, t) => {
     const url = encodeURIComponent(SITE_URL + a.url), tit = encodeURIComponent(a.titulo);
     return {
@@ -582,7 +724,7 @@ function articuloPage(a) {
 <h1 id="h-art">${esc(a.titulo)}</h1>
 <p class="lede">${esc(a.entradilla)}</p>
 <div class="art-meta">
-<span class="meta"><span>${esc(a.autor || 'Por ' + AUTORA.firma)}</span><span><time datetime="${a.fecha.toISOString()}">${fechaLarga(a.fecha)}</time></span><span>${a.lectura} min de lectura</span></span>
+<span class="meta"><span>${a.autor ? esc(a.autor) : `Por <a href="${AUTORA.url}" rel="author">${esc(AUTORA.firma)}</a>`}</span><span><time datetime="${a.fecha.toISOString()}">${fechaLarga(a.fecha)}</time></span><span>${a.lectura} min de lectura</span></span>
 <span class="share">
 <a class="pill" href="${s.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
 <a class="pill" href="${s.x}" target="_blank" rel="noopener">X</a>
@@ -607,7 +749,7 @@ ${relacionados.map((r) => `<article class="card card-m">${meta(r)}<h3><a class="
 </section>
 ${newsletter('¿Te ha gustado? Te avisamos solo de lo importante.', 'Publicamos cada día. A tu correo solo llega lo que de verdad merece la pena.')}`;
   const imgAbs = a.imagen ? absUrl(a.imagen) : undefined;
-  const modificado = a.actualizado ? fechaMadrid(a.actualizado) : a.fecha;
+  const modificado = a.modificado;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -744,7 +886,7 @@ function rss() {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Kapeís</title><link>${SITE_URL}</link><description>${esc(ajustes.descripcion)}</description><language>es</language>${items}</channel></rss>`;
 }
 function sitemap(rutas) {
-  const fechas = new Map(articulos.map((a) => [a.url, a.actualizado ? fechaMadrid(a.actualizado) : a.fecha]));
+  const fechas = new Map(articulos.map((a) => [a.url, a.modificado]));
   const ultima = articulos[0] ? articulos[0].fecha : new Date();
   const lastmod = (r) => (fechas.get(r) || (r.startsWith('/sobre') || r.startsWith('/legal') ? null : ultima));
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${rutas.map((r) => {
@@ -762,6 +904,7 @@ function sitemapNoticias() {
 
 // ---------- compilar ----------
 (async () => {
+  revisarFotos(articulos);
   rmrf(OUT);
   copyDir(path.join(ROOT, 'static'), OUT);
   await fuentes();
@@ -791,7 +934,9 @@ function sitemapNoticias() {
   write('buscar.json', indiceBusqueda());
   write('404.html', noEncontrada());
   write('rss.xml', rss());
-  write('sitemap.xml', sitemap(rutas.filter((r) => { try { return !fs.readFileSync(path.join(OUT, r, "index.html"), "utf8").includes("noindex"); } catch { return true; } })));
+  // Fuera del sitemap solo las páginas cuya meta robots dice noindex (no basta con que el texto contenga la palabra).
+  const esNoindex = (r) => { try { const m = fs.readFileSync(path.join(OUT, r, 'index.html'), 'utf8').match(/<meta\s+name="robots"\s+content="([^"]*)"/i); return !!m && /(^|[\s,])noindex([\s,]|$)/i.test(m[1]); } catch { return false; } };
+  write('sitemap.xml', sitemap(rutas.filter((r) => !esNoindex(r))));
   write('sitemap-noticias.xml', sitemapNoticias());
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /buscar/\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/sitemap-noticias.xml\n`);
   console.log(`Kapeís compilada: ${articulos.length} artículos, ${rutas.length} páginas.`);
