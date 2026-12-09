@@ -33,7 +33,7 @@ El punto de partida es el uniforme, esa ropa que todos reconocemos aunque no la 
 
 La parte de **niño** es la que más llama la atención. Según el anuncio de las marcas, es la primera vez que kolor hace ropa infantil, y no se ha limitado a encoger los modelos de adulto, sino que ha adaptado las formas y los detalles a cómo se visten y se mueven los pequeños.
 
-Para hacerse una idea de lo que supone la colaboración, la revista St Magazine calcula que un vestido de World Uniform, de unos 170 euros al cambio, cuesta menos de la sexta parte que uno de la colección principal de kolor, que ronda los 1.130 euros.
+Para hacerse una idea de lo que supone la colaboración, la revista St Magazine calcula que un vestido de World Uniform, de unos 171 euros al cambio, cuesta menos de la sexta parte que uno de la colección principal de kolor, que ronda los 1.130 euros.
 
 Zara lleva años haciendo este tipo de alianzas. Empezó en 2021 con la firma gallega **Kassl Editions**, con ropa y decoración para Zara y Zara Home. En 2024 juntó dos perfiles muy distintos, el italiano **Stefano Pilati**, que fue director creativo de Yves Saint Laurent, y **Kate Moss**, con una colección para salir de fiesta. En 2025 llegó el francés **Ludovic de Saint Sernin**, y 2026 ha sido su año más movido, con **Willy Chavarria** y su «Vatísimo» en primavera, la británica **Caramel London** en junio y, en octubre, la primera colección de **John Galliano** para la marca.
 
