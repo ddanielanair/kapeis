@@ -4,7 +4,7 @@ titulo: Tamagotchi y Stranger Things lanzan una colaboración por el décimo
 entradilla: Bandai y Netflix lanzan el Original Tamagotchi Stranger Things, con
   la pantalla del revés como en el Upside Down. Cuesta unos 20 euros y sale el
   27 de febrero de 2027, de momento solo en Japón.
-fecha: 2026-12-07 21:38
+fecha: 2026-11-06 23:08
 seccion: Marketing
 zona: Internacional
 tipo: Artículo propio

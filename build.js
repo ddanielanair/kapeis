@@ -166,67 +166,98 @@ const articulos = fs.readdirSync(artDir).filter((f) => f.endsWith('.md')).map((f
   };
 }).filter((a) => a.borrador !== true).sort((a, b) => b.fecha - a.fecha);
 
-// ---------- fecha de última modificación real (lastmod y dateModified) ----------
-// Se calcula con el historial de Git: solo cuenta una edición si cambia el titular, la entradilla,
-// la foto principal o el texto en al menos 20 palabras, y si se hace más de 1 hora después de publicar.
-// Recompilar no cambia nada. Si el campo «actualizado» del panel está relleno, manda ese.
-// Las fechas calculadas se guardan en content/modificaciones.json para cuando no haya historial disponible.
+// ---------- fechas reales de publicación y de última modificación ----------
+// Se calculan con el historial de Git y nunca con la hora de la compilación: recompilar no cambia nada.
+// · Publicación: la del campo «fecha». Si una edición la cambió sola a la hora de ese guardado
+//   (el panel la pone a «ahora»), se ignora ese cambio y se mantiene la fecha anterior.
+// · Modificación: el último guardado, más de 1 hora después de publicar, que cambie el titular,
+//   la entradilla, la foto principal, al menos 20 palabras del texto, o cualquier dato concreto
+//   (cifras, precios, fechas, meses, nombres propios). Si «actualizado» está relleno, manda la más reciente.
+// Lo calculado se guarda en content/modificaciones.json para compilar igual si no hay historial.
 const MOD_FILE = path.join(ROOT, 'content/modificaciones.json');
-const MIN_PALABRAS = 20, MARGEN_MS = 3600 * 1000;
+const MIN_PALABRAS = 20, MARGEN_MS = 3600 * 1000, AHORA_MS = 10 * 60 * 1000;
+const PALABRAS_DATO = new Set([...MESES, 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo', 'hoy', 'mañana', 'ayer', 'gratis', 'agotado', 'agotada', 'cancelado', 'cancelada', 'retrasa', 'adelanta', 'no']);
+let HISTORIAL = 'sin comprobar';
 function historialGit() {
   const { execFileSync } = require('child_process');
   const git = (...args) => execFileSync('git', ['-C', ROOT, '-c', 'core.quotepath=off', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   try {
     if (git('rev-parse', '--is-shallow-repository').trim() === 'true') {
-      try { git('fetch', '--quiet', '--unshallow'); } catch (e) { return null; }
-    }
+      try { git('fetch', '--quiet', '--unshallow'); HISTORIAL = 'completado con git fetch --unshallow'; } catch (e) { HISTORIAL = 'copia parcial y no se pudo completar'; return null; }
+    } else HISTORIAL = 'completo';
     return git;
-  } catch (e) { return null; }
+  } catch (e) { HISTORIAL = 'no disponible'; return null; }
 }
-function calcularModificaciones(lista) {
+const tokens = (t) => String(t || '').replace(/\]\([^)]*\)/g, ']').replace(/[#*_>!\[\]()«»"“”]/g, ' ').split(/\s+/).map((w) => w.replace(/^[¿¡.,;:]+|[.,;:!?]+$/g, '')).filter(Boolean);
+function cambioSignificativo(a, b) {
+  const x = tokens(a), y = tokens(b);
+  if (x.join(' ') === y.join(' ')) return false;
+  // palabras que sobran en un lado o en el otro (multiconjuntos)
+  const cuenta = new Map();
+  for (const w of x) cuenta.set(w, (cuenta.get(w) || 0) + 1);
+  for (const w of y) cuenta.set(w, (cuenta.get(w) || 0) - 1);
+  const distintas = [...cuenta].filter(([, n]) => n !== 0);
+  const total = distintas.reduce((s, [, n]) => s + Math.abs(n), 0);
+  if (total >= MIN_PALABRAS) return true;
+  return distintas.some(([w]) => /\d|[€$%£]/.test(w) || /^[A-ZÁÉÍÓÚÑ]/.test(w) || PALABRAS_DATO.has(w.toLowerCase()));
+}
+function calcularFechas(lista) {
   let cache = {};
   try { cache = JSON.parse(fs.readFileSync(MOD_FILE, 'utf8')); } catch (e) {}
   const git = historialGit();
-  if (!git) { console.log('Fechas de modificación: sin historial de Git, se usan las guardadas.'); return cache; }
-  const palabras = (t) => String(t || '').replace(/[#*_>!\[\]()]/g, ' ').toLowerCase().split(/\s+/).filter(Boolean);
-  const cambio = (a, b) => {
-    // nº de palabras distintas entre dos textos (inserciones + borrados), con un LCS sencillo por líneas de palabras
-    const x = palabras(a), y = palabras(b);
-    if (x.join(' ') === y.join(' ')) return 0;
-    const m = x.length, n = y.length, prev = new Array(n + 1).fill(0);
-    for (let i = 1; i <= m; i++) { let d = 0; for (let j = 1; j <= n; j++) { const t = prev[j]; prev[j] = x[i - 1] === y[j - 1] ? d + 1 : Math.max(prev[j], prev[j - 1]); d = t; } }
-    return m + n - 2 * prev[n];
-  };
+  console.log(`Fechas: historial de Git ${HISTORIAL}${git ? '' : '; se usan las fechas guardadas en content/modificaciones.json'}.`);
+  if (!git) return cache;
   const out = {};
   for (const a of lista) {
     const rel = path.relative(ROOT, a.archivo);
     let commits;
     try { commits = git('log', '--format=%H %aI', '--', rel).trim().split('\n').filter(Boolean).map((l) => l.split(' ')).reverse(); } catch (e) { commits = []; }
-    let anterior = null, ultima = null;
+    if (!commits.length) { if (cache[a.slug]) out[a.slug] = cache[a.slug]; continue; }
+    const versiones = [];
     for (const [h, fechaCommit] of commits) {
       let raw; try { raw = git('show', `${h}:${rel}`); } catch (e) { continue; }
       const { data, body } = parseFrontmatter(raw);
-      const v = { titulo: String(data.titulo || ''), entradilla: String(data.entradilla || ''), imagen: String(data.imagen || ''), body: String(body || '') };
-      if (anterior) {
-        const significativo = v.titulo !== anterior.titulo || v.entradilla !== anterior.entradilla || v.imagen !== anterior.imagen || cambio(anterior.body, v.body) >= MIN_PALABRAS;
-        const t = new Date(fechaCommit);
-        if (significativo && t.getTime() > a.fecha.getTime() + MARGEN_MS) ultima = t;
-      }
-      anterior = v;
+      versiones.push({ t: new Date(fechaCommit), fecha: fechaMadrid(data.fecha), titulo: String(data.titulo || ''), entradilla: String(data.entradilla || ''), imagen: String(data.imagen || ''), body: String(body || '') });
     }
-    if (ultima) out[a.slug] = ultima.toISOString();
-    else if (!commits.length && cache[a.slug]) out[a.slug] = cache[a.slug];
+    // fecha de publicación protegida
+    let publicado = null;
+    for (const v of versiones) {
+      if (isNaN(v.fecha)) continue;
+      if (!publicado) { publicado = v.fecha; continue; }
+      if (v.fecha.getTime() === publicado.getTime()) continue;
+      const puestaAhora = Math.abs(v.fecha - v.t) <= AHORA_MS && v.fecha - publicado > MARGEN_MS;
+      if (!puestaAhora) publicado = v.fecha;
+    }
+    // última modificación significativa
+    let modificado = null;
+    for (let i = 1; i < versiones.length; i++) {
+      const p = versiones[i - 1], v = versiones[i];
+      const sig = v.titulo !== p.titulo || v.entradilla !== p.entradilla || v.imagen !== p.imagen || cambioSignificativo(p.body, v.body);
+      if (sig && publicado && v.t - publicado > MARGEN_MS) modificado = v.t;
+    }
+    const r = {};
+    if (publicado) r.publicado = publicado.toISOString();
+    if (modificado) r.modificado = modificado.toISOString();
+    if (Object.keys(r).length) out[a.slug] = r;
   }
-  try { const txt = JSON.stringify(out, Object.keys(out).sort(), 1) + '\n'; if (txt !== JSON.stringify(cache, Object.keys(cache).sort(), 1) + '\n') fs.writeFileSync(MOD_FILE, txt); } catch (e) {}
+  try { const txt = JSON.stringify(out, Object.keys(out).sort().flatMap((k) => [k, 'publicado', 'modificado']), 1) + '\n'; if (txt !== fs.readFileSync(MOD_FILE, 'utf8')) fs.writeFileSync(MOD_FILE, txt); } catch (e) { try { fs.writeFileSync(MOD_FILE, JSON.stringify(out, null, 1) + '\n'); } catch (e2) {} }
   return out;
 }
-const MODIFICACIONES = calcularModificaciones(articulos);
+const FECHAS = calcularFechas(articulos);
 for (const a of articulos) {
+  const f = FECHAS[a.slug] || {};
+  const prot = typeof f === 'object' && f.publicado ? new Date(f.publicado) : null;
+  if (prot && !isNaN(prot) && prot.getTime() !== a.fecha.getTime()) {
+    console.warn(`AVISO: ${path.basename(a.archivo)} → el campo «fecha» (${a.fecha.toISOString()}) se cambió al guardar; se mantiene la publicación original ${prot.toISOString()}.`);
+    a.fecha = prot;
+  }
   const manual = a.actualizado ? fechaMadrid(a.actualizado) : null;
-  const auto = MODIFICACIONES[a.slug] ? new Date(MODIFICACIONES[a.slug]) : null;
+  const autoStr = typeof f === 'string' ? f : f.modificado;
+  const auto = autoStr ? new Date(autoStr) : null;
   const cands = [manual, auto].filter((d) => d && !isNaN(d) && d > a.fecha);
   a.modificado = cands.length ? new Date(Math.max(...cands)) : a.fecha;
 }
+articulos.sort((a, b) => b.fecha - a.fecha);
 
 // ---------- fotos: ninguna rota y avisos de calidad ----------
 // Si un artículo usa una foto de /uploads que no existe, la compilación se detiene y Cloudflare

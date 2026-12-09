@@ -1,31 +1,171 @@
 {
- "anuncio-loteria-navidad-2026-corazonada": "2026-11-10T23:58:25.000Z",
- "anuncio-suchard-navidad-2026-fernando-tejero": "2026-12-09T13:41:28.000Z",
- "anuncios-navidad-2026": "2026-11-11T19:39:50.000Z",
- "babybel-anya-hindmarch-charm-bolso": "2026-11-14T10:50:28.000Z",
- "belen-esteban-se-convierte-en-la-imagen-de-idealo-para-black-friday-y-lanza-un-mensaje-a-los-consumidores-y-un-guino-a-jesulin": "2026-11-11T19:52:00.000Z",
- "brain-dead-adidas-adventure": "2026-11-16T17:55:18.000Z",
- "bratziez-bratz-peluches-bolso": "2026-11-11T19:52:00.000Z",
- "buffer-sony-auriculares-skate": "2026-11-16T17:59:10.000Z",
- "cerave-rook-coffee-funda-balsamo-labial": "2026-11-14T15:03:29.000Z",
- "cristiano-deja-la-seleccion-y-las-marcas-portuguesas-le-dicen-obrigado-en-tiempo-record": "2026-11-10T23:58:25.000Z",
- "dior-apuesta-por-una-navidad-dibujada-a-mano-con-las-voces-de-rihanna-y-robert-pattinson": "2026-11-10T23:58:25.000Z",
- "georgina-mimoa-marca-de-ropa-marketing": "2026-11-10T23:58:25.000Z",
- "glow-recipe-x-buldak-balsamo-labial-fideos-picantes": "2026-11-10T23:58:25.000Z",
- "gta-vi-conquista-barcelona": "2026-11-11T19:52:00.000Z",
- "ikea-lego-coleccion-ficticia-ia": "2026-11-10T23:58:25.000Z",
- "jd-sports-convierte-la-navidad-en-un-calentamiento-con-ferran-torres-e-ilia-topuria": "2026-11-10T23:58:25.000Z",
- "kfc-marvel-menu-doctor-doom-avengers-doomsday": "2026-11-10T23:58:25.000Z",
- "kia-regala-a-rafa-nadal-un-coche-hecho-con-la-tierra-batida-de-sus-victorias": "2026-11-10T23:58:25.000Z",
- "la-firma-italiana-de-cosmetica-kiko-milano-se-alia-con-stabilo": "2026-11-11T09:40:40.000Z",
- "lego-anuncio-navidad-2026-daft-punk": "2026-11-10T23:58:25.000Z",
- "los-calendarios-de-adviento-de-series-se-cuelan-en-la-navidad-2026": "2026-11-12T11:32:17.000Z",
- "netflix-mundial-2030-espana": "2026-11-11T19:52:00.000Z",
- "prada-rechaza-la-ia-y-apuesta-por-la-animacion-dibujada-a-mano-en-su-campana-de-navidad": "2026-11-10T23:58:25.000Z",
- "pringles-estuche-material-escolar-brasil": "2026-11-14T15:59:03.000Z",
- "rare-beauty-selena-gomez-demi-lovato": "2026-11-11T19:52:00.000Z",
- "samsung-crackgate-iphone-duo": "2026-11-11T19:52:00.000Z",
- "sony-hello-kitty-auriculares-sanrio": "2026-11-10T23:58:25.000Z",
- "stabilo-en-2026-de-kiko-milano-a-laura-pausini-y-el-boli-de-baloncesto": "2026-12-07T21:00:35.000Z",
- "stabilo-pantone-set-subrayadores": "2026-11-12T11:32:17.000Z"
+ "anuncio-loteria-navidad-2026-corazonada": {
+  "publicado": "2026-11-09T19:20:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "anuncio-suchard-navidad-2026-fernando-tejero": {
+  "publicado": "2026-11-11T19:55:00.000Z",
+  "modificado": "2026-12-09T13:41:28.000Z"
+ },
+ "anuncios-navidad-2026": {
+  "publicado": "2026-11-11T00:30:00.000Z",
+  "modificado": "2026-11-11T19:39:50.000Z"
+ },
+ "babybel-anya-hindmarch-charm-bolso": {
+  "publicado": "2026-11-14T08:00:00.000Z",
+  "modificado": "2026-11-14T10:50:28.000Z"
+ },
+ "belen-esteban-se-convierte-en-la-imagen-de-idealo-para-black-friday-y-lanza-un-mensaje-a-los-consumidores-y-un-guino-a-jesulin": {
+  "publicado": "2026-11-04T18:48:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "black-friday-2026-calendario-fechas-marcas": {
+  "publicado": "2026-11-11T00:10:00.000Z"
+ },
+ "brain-dead-adidas-adventure": {
+  "publicado": "2026-11-16T16:50:00.000Z",
+  "modificado": "2026-11-16T17:55:18.000Z"
+ },
+ "bratziez-bratz-peluches-bolso": {
+  "publicado": "2026-10-26T06:30:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "buffer-sony-auriculares-skate": {
+  "publicado": "2026-11-16T16:40:00.000Z",
+  "modificado": "2026-11-16T17:59:10.000Z"
+ },
+ "cerave-rook-coffee-funda-balsamo-labial": {
+  "publicado": "2026-11-14T12:30:00.000Z",
+  "modificado": "2026-11-14T15:03:29.000Z"
+ },
+ "clinique-barbie-double-cleanse": {
+  "publicado": "2026-11-10T23:40:00.000Z"
+ },
+ "cristiano-deja-la-seleccion-y-las-marcas-portuguesas-le-dicen-obrigado-en-tiempo-record": {
+  "publicado": "2026-11-06T16:01:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "crocs-de-zueco-odiado-a-reina-de-las-colaboraciones-con-balenciaga-kfc-y-lego": {
+  "publicado": "2026-12-07T11:37:00.000Z",
+  "modificado": "2026-12-07T20:53:34.000Z"
+ },
+ "crocs-marvel-doctor-doom": {
+  "publicado": "2026-11-16T17:20:00.000Z"
+ },
+ "desigual-demi-lovato-internet-icon": {
+  "publicado": "2026-11-10T23:30:00.000Z"
+ },
+ "dior-apuesta-por-una-navidad-dibujada-a-mano-con-las-voces-de-rihanna-y-robert-pattinson": {
+  "publicado": "2026-11-07T14:10:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "g-shock-xg-segundo-reloj": {
+  "publicado": "2026-11-16T17:10:00.000Z"
+ },
+ "georgina-mimoa-marca-de-ropa-marketing": {
+  "publicado": "2026-11-08T17:40:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "glow-recipe-x-buldak-balsamo-labial-fideos-picantes": {
+  "publicado": "2026-11-08T17:15:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "gta-vi-conquista-barcelona": {
+  "publicado": "2026-11-02T08:00:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "hello-kitty-ruby-rose-maquillaje": {
+  "publicado": "2026-11-14T11:30:00.000Z"
+ },
+ "ikea-lego-coleccion-ficticia-ia": {
+  "publicado": "2026-11-09T17:55:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "jd-sports-convierte-la-navidad-en-un-calentamiento-con-ferran-torres-e-ilia-topuria": {
+  "publicado": "2026-11-07T14:19:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "kfc-marvel-menu-doctor-doom-avengers-doomsday": {
+  "publicado": "2026-11-09T16:40:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "kia-regala-a-rafa-nadal-un-coche-hecho-con-la-tierra-batida-de-sus-victorias": {
+  "publicado": "2026-11-07T10:15:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "la-batalla-del-29n-tambien-se-juega-en-redes-sociales": {
+  "publicado": "2026-11-25T20:20:00.000Z"
+ },
+ "la-firma-italiana-de-cosmetica-kiko-milano-se-alia-con-stabilo": {
+  "publicado": "2026-11-05T21:00:00.000Z",
+  "modificado": "2026-11-11T09:40:40.000Z"
+ },
+ "lego-anuncio-navidad-2026-daft-punk": {
+  "publicado": "2026-11-09T16:35:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "los-calendarios-de-adviento-de-series-se-cuelan-en-la-navidad-2026": {
+  "publicado": "2026-11-11T19:59:00.000Z",
+  "modificado": "2026-11-12T11:32:17.000Z"
+ },
+ "milan-goma-de-borrar-marca-estilo-de-vida": {
+  "publicado": "2026-11-14T12:00:00.000Z"
+ },
+ "netflix-mundial-2030-espana": {
+  "publicado": "2026-11-03T06:00:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "oreo-bts-galletas-moradas-espana": {
+  "publicado": "2026-11-14T15:00:00.000Z"
+ },
+ "prada-rechaza-la-ia-y-apuesta-por-la-animacion-dibujada-a-mano-en-su-campana-de-navidad": {
+  "publicado": "2026-11-06T01:00:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "pringles-estuche-material-escolar-brasil": {
+  "publicado": "2026-11-14T09:00:00.000Z",
+  "modificado": "2026-11-14T15:59:03.000Z"
+ },
+ "rare-beauty-selena-gomez-demi-lovato": {
+  "publicado": "2026-11-01T07:00:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "samsung-crackgate-iphone-duo": {
+  "publicado": "2026-10-28T07:30:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "sony-hello-kitty-auriculares-sanrio": {
+  "publicado": "2026-11-09T16:45:00.000Z",
+  "modificado": "2026-11-10T23:58:25.000Z"
+ },
+ "stabilo-en-2026-de-kiko-milano-a-laura-pausini-y-el-boli-de-baloncesto": {
+  "publicado": "2026-12-01T07:56:00.000Z",
+  "modificado": "2026-12-07T21:00:35.000Z"
+ },
+ "stabilo-pantone-set-subrayadores": {
+  "publicado": "2026-11-11T09:55:00.000Z",
+  "modificado": "2026-11-12T11:32:17.000Z"
+ },
+ "starbucks-bearista-navidad-caja-sorpresa": {
+  "publicado": "2026-11-10T23:55:00.000Z"
+ },
+ "supreme-dickies-otono-2026": {
+  "publicado": "2026-11-16T17:00:00.000Z"
+ },
+ "tamagotchi-y-stranger-things-lanzan-una-colaboracion-por-el-decimo-aniversario-de-la-serie": {
+  "publicado": "2026-11-06T22:08:00.000Z",
+  "modificado": "2026-12-07T20:44:26.000Z"
+ },
+ "the-north-face-y-skims-se-pasan-al-camuflaje-en-su-tercera-coleccion-que-sale-el-10-de-diciembre": {
+  "publicado": "2026-12-09T09:32:00.000Z"
+ },
+ "wallapop-juego-de-mesa-kidult": {
+  "publicado": "2026-11-14T15:30:00.000Z"
+ },
+ "yohji-yamamoto-moseyec-gafas-bote-spray": {
+  "publicado": "2026-11-16T17:30:00.000Z"
+ },
+ "zara-se-alia-con-la-japonesa-kolor-en-una-coleccion-para-toda-la-familia": {
+  "publicado": "2026-11-28T19:26:00.000Z"
+ }
 }
